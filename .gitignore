@@ -32,6 +32,8 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+# Mẫu biến môi trường: không chứa khoá thật nên cần lên git.
+!.env.example
 
 # vercel
 .vercel

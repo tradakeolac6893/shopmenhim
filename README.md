@@ -1,36 +1,58 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Landing Page
 
-## Getting Started
+A Next.js landing page built with the App Router, TypeScript and Tailwind CSS.
 
-First, run the development server:
+## Stack
+
+- **Next.js 16** (App Router, Turbopack, Cache Components)
+- **React 19**
+- **TypeScript** (strict mode, `@/*` → `src/*`)
+- **Tailwind CSS v4** (CSS-first theming via `@theme`)
+- **ESLint** (`eslint-config-next`)
+
+## Getting started
 
 ```bash
+npm install
+cp .env.example .env.local
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The app runs at http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Command             | Description                        |
+| ------------------- | ---------------------------------- |
+| `npm run dev`       | Start the dev server               |
+| `npm run build`     | Production build                   |
+| `npm run start`     | Serve the production build         |
+| `npm run lint`      | Run ESLint                         |
+| `npm run typecheck` | Type-check without emitting output |
 
-## Learn More
+## Project structure
 
-To learn more about Next.js, take a look at the following resources:
+```
+src/
+├── app/                  # Routes, layouts, global styles (App Router)
+│   ├── globals.css       # Tailwind entry + design tokens
+│   ├── layout.tsx        # Root layout: fonts, metadata, header/footer
+│   └── page.tsx          # Home page: composes sections
+├── components/
+│   ├── layout/           # Site chrome (header, footer)
+│   ├── sections/         # Page sections (hero, features, …)
+│   └── ui/               # Reusable primitives (button, container)
+├── lib/                  # Framework-agnostic helpers and config
+│   ├── constants.ts      # Site config, navigation, content data
+│   └── utils.ts          # `cn()` class-name merger
+└── types/                # Shared TypeScript types
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Conventions
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Files are `kebab-case`; components are exported as named `PascalCase` exports.
+- Components are Server Components by default — add `"use client"` only when a
+  component needs state, effects or browser APIs.
+- Import through the `@/` alias (`@/components/ui/button`), not relative paths
+  that climb directories.
+- Content lives in `src/lib/constants.ts` so sections stay presentational.
